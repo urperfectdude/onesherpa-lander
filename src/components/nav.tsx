@@ -1,6 +1,9 @@
 import Link from "next/link";
+import { BookDemoButton } from "@/components/book-demo-button";
 import { Logo } from "@/components/logo";
 import { CornerBrackets } from "@/components/corner-brackets";
+
+const SIGNUP_URL = "https://onesherpa.yecc.tech/signup";
 
 const LINKS = [
   { label: "Platform", href: "#platform" },
@@ -14,7 +17,7 @@ export function Nav() {
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6 lg:px-10">
       <nav
         aria-label="Primary"
-        className="mx-auto flex h-14 max-w-6xl items-center justify-between rounded-2xl border border-border bg-card/90 px-4 shadow-[0_12px_40px_-32px_rgba(11,18,32,0.35)] backdrop-blur-md sm:px-5"
+        className="mx-auto flex h-14 max-w-6xl items-center justify-between rounded-2xl border border-border bg-card/30 px-4 shadow-[0_12px_40px_-32px_rgba(11,18,32,0.35)] backdrop-blur-lg sm:px-5"
       >
         <Link
           href="/"
@@ -37,18 +40,15 @@ export function Nav() {
         </div>
 
         <div className="flex items-center gap-2">
+          <BookDemoButton className="hidden items-center rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent-soft/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:inline-flex">
+            Book Demo
+          </BookDemoButton>
           <a
-            href="#"
-            className="hidden rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground sm:inline-flex"
-          >
-            Sign in
-          </a>
-          <a
-            href="#cta"
+            href={SIGNUP_URL}
             className="group relative inline-flex items-center rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             <CornerBrackets />
-            Get a demo
+            Sign Up
           </a>
         </div>
       </nav>

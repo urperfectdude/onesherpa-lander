@@ -1,4 +1,4 @@
-import { BuildForm } from "@/components/build-form";
+import { CTAButtons } from "@/components/cta-buttons";
 import { Reveal } from "@/components/reveal";
 import { ScrollLine } from "@/components/scroll-line";
 import { WorkspaceMock } from "@/components/workspace-mock";
@@ -79,12 +79,8 @@ export function Hero() {
             on plain language requirements from the business.
           </p>
 
-          <div className="relative mx-auto mt-8 max-w-xl">
-            <span aria-hidden className="absolute -left-3 -top-3 h-3 w-3 border-l border-t border-foreground/30" />
-            <span aria-hidden className="absolute -right-3 -top-3 h-3 w-3 border-r border-t border-foreground/30" />
-            <span aria-hidden className="absolute -bottom-3 -left-3 h-3 w-3 border-b border-l border-foreground/30" />
-            <span aria-hidden className="absolute -bottom-3 -right-3 h-3 w-3 border-b border-r border-foreground/30" />
-            <BuildForm />
+          <div className="mx-auto mt-8 max-w-xl">
+            <CTAButtons />
           </div>
         </Reveal>
 

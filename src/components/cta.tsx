@@ -1,4 +1,4 @@
-import { BuildForm } from "@/components/build-form";
+import { CTAButtons } from "@/components/cta-buttons";
 import { Reveal } from "@/components/reveal";
 
 export function CTA() {
@@ -20,7 +20,7 @@ export function CTA() {
             </p>
 
             <div className="mx-auto mt-8 max-w-xl">
-              <BuildForm />
+              <CTAButtons />
             </div>
           </div>
         </Reveal>
