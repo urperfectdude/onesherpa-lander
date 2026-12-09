@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
-  OneSherpa: light-first, blue-accent palette.
+  Simplrun: light-first, blue-accent palette.
   Clean white surfaces, soft blue-tinted neutrals, generous whitespace.
   Inspired by the restraint of gojiberry.ai (not a clone).
 */
@@ -20,11 +20,11 @@
   --border: #e5eaf2;
 
   /* blue accent */
-  --accent: #2f6bff;
-  --accent-hover: #1f57e6;
+  --accent: #0350fd;
+  --accent-hover: #0242d6;
   --accent-foreground: #ffffff;
-  --accent-soft: #eaf1ff; /* tinted chip / icon backdrop */
-  --ring: #2f6bff;
+  --accent-soft: #e6eeff; /* tinted chip / icon backdrop */
+  --ring: #0350fd;
 
   --radius: 0.875rem;
 }

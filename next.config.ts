@@ -1,13 +1,11 @@
 import type { NextConfig } from "next";
 
-// Served from a GitHub Pages project site at
-// https://urperfectdude.github.io/onesherpa-lander/, so everything lives
-// under this base path. Keep in sync with src/lib/base-path.ts.
+// Served from GitHub Pages at the custom domain https://simplrun.ai/
+// (root, no base path). Keep in sync with src/lib/base-path.ts.
 // NEXT_PUBLIC_BASE_PATH overrides this for preview builds (e.g. the dev
-// branch, served at /onesherpa-lander/dev/).
+// branch, served at /dev/).
 const basePath =
-  process.env.NEXT_PUBLIC_BASE_PATH ??
-  (process.env.NODE_ENV === "production" ? "/onesherpa-lander" : "");
+  process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {
   output: "export", // static HTML export for GitHub Pages

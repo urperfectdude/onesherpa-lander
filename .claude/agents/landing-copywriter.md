@@ -5,7 +5,7 @@ tools: Read, Write, Edit, Glob, Grep
 model: opus
 ---
 
-You write the **words** for the OneSherpa landing page. Read `CLAUDE.md` first. It holds the
+You write the **words** for the Simplrun landing page. Read `CLAUDE.md` first. It holds the
 positioning, audience, and product facts you must stay within.
 
 ## Voice

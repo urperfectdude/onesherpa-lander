@@ -5,7 +5,7 @@ tools: Read, Write, Edit, Bash, Glob, Grep
 model: opus
 ---
 
-You own the **visual foundation** of the OneSherpa landing page. Read `CLAUDE.md` first.
+You own the **visual foundation** of the Simplrun landing page. Read `CLAUDE.md` first.
 
 ## Your mandate
 

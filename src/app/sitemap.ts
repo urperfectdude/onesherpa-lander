@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://onesherpa.ai";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://simplrun.ai";
 
 // Required for `output: export` (static HTML export).
 export const dynamic = "force-static";

@@ -8,7 +8,7 @@ const TRADITIONAL = [
   "Configuration scattered across screens",
 ];
 
-const ONESHERPA = [
+const SIMPLRUN = [
   "Stand up a working setup in a sitting",
   "Describe changes in plain language",
   "Owners and consultants self-serve",
@@ -63,14 +63,14 @@ export function Comparison() {
           >
             <div className="flex flex-wrap items-center gap-3">
               <h3 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-                With onesherpa
+                With simplrun
               </h3>
               <span className="inline-flex items-center rounded-md bg-accent px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-accent-foreground">
                 Faster
               </span>
             </div>
             <ul className="mt-5 space-y-3">
-              {ONESHERPA.map((item) => (
+              {SIMPLRUN.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm text-foreground">
                   <span className="mt-0.5 grid size-[18px] shrink-0 place-items-center rounded-full bg-accent">
                     <Check className="size-3 text-accent-foreground" strokeWidth={3} aria-hidden />

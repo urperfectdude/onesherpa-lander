@@ -14,16 +14,16 @@ const geistMono = Geist_Mono({
 });
 
 // Swap to the real production domain when known.
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://onesherpa.ai";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://simplrun.ai";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "onesherpa: ERPNext without the complexity",
-    template: "%s · onesherpa",
+    default: "simplrun: ERPNext without the complexity",
+    template: "%s · simplrun",
   },
   description:
-    "onesherpa is an AI-native admin console for ERPNext. Configure and manage your ERP by talking to it. Implement, customize, and run, all from one clean dashboard.",
+    "simplrun is an AI-native admin console for ERPNext. Configure and manage your ERP by talking to it. Implement, customize, and run, all from one clean dashboard.",
   keywords: [
     "ERPNext",
     "ERPNext configuration",
@@ -33,22 +33,22 @@ export const metadata: Metadata = {
     "ERP admin console",
     "ERP implementation",
     "no-code ERP",
-    "onesherpa",
+    "simplrun",
   ],
-  applicationName: "onesherpa",
-  authors: [{ name: "onesherpa" }],
-  creator: "onesherpa",
+  applicationName: "simplrun",
+  authors: [{ name: "simplrun" }],
+  creator: "simplrun",
   alternates: {
     canonical: "/",
   },
   icons: {
-    icon: [{ url: asset("/favicon_onesherpa.svg"), type: "image/svg+xml" }],
+    icon: [{ url: asset("/simplrun_logo_favicon.svg"), type: "image/svg+xml" }],
   },
   openGraph: {
     type: "website",
     url: siteUrl,
-    siteName: "onesherpa",
-    title: "onesherpa: ERPNext without the complexity",
+    siteName: "simplrun",
+    title: "simplrun: ERPNext without the complexity",
     description:
       "Configure your ERPNext system by describing it in plain language. Implement, customize, and run, all from one clean, AI-native cockpit.",
     images: [
@@ -56,13 +56,13 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "onesherpa, an AI-native admin console for ERPNext",
+        alt: "simplrun, an AI-native admin console for ERPNext",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "onesherpa: ERPNext without the complexity",
+    title: "simplrun: ERPNext without the complexity",
     description:
       "Configure your ERPNext system by describing it in plain language. Implement, customize, and run, all from one clean, AI-native cockpit.",
     images: ["/og.png"],

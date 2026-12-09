@@ -15,7 +15,7 @@ const STEPS = [
 type Phase = "idle" | "asked" | "thinking" | "responded";
 
 /**
- * Animated mock of the OneSherpa chat workspace: the conversational cockpit
+ * Animated mock of the Simplrun chat workspace: the conversational cockpit
  * where you describe what you want and it configures ERPNext for you.
  * Plays a short, one-time reveal on mount (user message, then a thinking
  * beat, then the AI response building in); skips straight to the final
@@ -68,7 +68,7 @@ export function WorkspaceMock() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
           </span>
-          <span className="truncate">onesherpa.ai / chat</span>
+          <span className="truncate">simplrun / chat</span>
         </div>
       </div>
 

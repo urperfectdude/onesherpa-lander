@@ -6,7 +6,7 @@ const FEATURES = [
   {
     img: "/illustrations/robotic-process-automation.svg",
     tag: "AI-native configuration",
-    title: "Describe it, onesherpa builds it.",
+    title: "Describe it, simplrun builds it.",
     body: "Spin up new instance, define workflows, customize pages - all from the plain language input.",
   },
   {

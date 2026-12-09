@@ -1,7 +1,7 @@
 import { asset } from "@/lib/base-path";
 import { cn } from "@/lib/cn";
 
-/** Full onesherpa wordmark (mark + name). */
+/** Full simplrun wordmark (mark + name). */
 export function Logo({
   className,
   decorative = false,
@@ -11,12 +11,12 @@ export function Logo({
 }) {
   return (
     <img
-      src={asset("/logo_onesherpa.svg")}
-      alt={decorative ? "" : "onesherpa"}
+      src={asset("/simplrun_logo_plain.svg")}
+      alt={decorative ? "" : "simplrun"}
       aria-hidden={decorative || undefined}
-      width={230}
-      height={67}
-      className={cn("h-[2.625rem] w-auto", className)}
+      width={970}
+      height={326}
+      className={cn("h-12 w-auto", className)}
     />
   );
 }

@@ -21,7 +21,7 @@ export function Nav() {
       >
         <Link
           href="/"
-          aria-label="onesherpa home"
+          aria-label="simplrun home"
           className="flex items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Logo decorative />

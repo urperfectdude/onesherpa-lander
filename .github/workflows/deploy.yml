@@ -53,7 +53,7 @@ jobs:
       - name: Build dev (preview, served at /dev/)
         working-directory: dev
         env:
-          NEXT_PUBLIC_BASE_PATH: /onesherpa-lander/dev
+          NEXT_PUBLIC_BASE_PATH: /dev
         run: |
           npm ci
           npm run build

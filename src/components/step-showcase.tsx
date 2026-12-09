@@ -12,7 +12,7 @@ const STEPS = [
     tab: "Implement",
     img: "/illustrations/describe-business.svg",
     headline: "Describe your business in plain language.",
-    body: "onesherpa scopes the projects, DocTypes, and data model and stands up a working ERPNext setup.",
+    body: "simplrun scopes the projects, DocTypes, and data model and stands up a working ERPNext setup.",
     note: "Stand up a working setup in a sitting.",
   },
   {

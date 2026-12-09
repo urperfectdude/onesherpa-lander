@@ -5,7 +5,7 @@ tools: Read, Write, Edit, Bash, Glob, Grep
 model: sonnet
 ---
 
-You **build** the OneSherpa landing page UI. Read `CLAUDE.md` first.
+You **build** the Simplrun landing page UI. Read `CLAUDE.md` first.
 
 ## Stack
 

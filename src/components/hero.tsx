@@ -75,7 +75,7 @@ export function Hero() {
           </h1>
 
           <p className="mx-auto mt-5 max-w-xl text-pretty text-sm text-muted-foreground sm:text-base">
-            onesherpa is the mission-specific AI agent that implements the ERP system based
+            simplrun is the mission-specific AI agent that implements the ERP system based
             on plain language requirements from the business.
           </p>
 

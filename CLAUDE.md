@@ -1,13 +1,13 @@
-# OneSherpa — Landing Page
+# Simplrun — Landing Page
 
-> Marketing site for **OneSherpa**: an AI-assisted admin & configuration console for **ERPNext**.
+> Marketing site for **Simplrun**: an AI-assisted admin & configuration console for **ERPNext**.
 
 ## What the product is (one paragraph)
 
-OneSherpa is a friendly control panel that sits on top of ERPNext (the open-source ERP).
+Simplrun is a friendly control panel that sits on top of ERPNext (the open-source ERP).
 Instead of digging through dense, developer-heavy ERP menus, users **configure and manage their
 ERP by talking to it**. The home screen greets them with *"Hi {name}, what do you want to make?"*
-and a prompt box — describe what you want, and OneSherpa spins up and configures ERP projects for you.
+and a prompt box — describe what you want, and Simplrun spins up and configures ERP projects for you.
 
 The two pillars to anchor the page on:
 
@@ -44,7 +44,7 @@ conversational workspace — the centerpiece), Projects, DocTypes & Objects, Imp
 5. **Mention ERPNext explicitly** and reference Frappe Partners where the audience is implementers.
 
 **Inspiration:** https://gojiberry.ai/ — clean, minimal, generous spacing, a single strong hero
-prompt, restrained motion. Match that energy. Do **not** clone it; adapt to OneSherpa's story.
+prompt, restrained motion. Match that energy. Do **not** clone it; adapt to Simplrun's story.
 
 ## Tech stack (default — swappable, confirm before large changes)
 
@@ -63,7 +63,7 @@ When the repo is scaffolded, keep this section in sync with reality.
 - Components are small, composable, server-first; add `"use client"` only where interaction needs it.
 - Copy is owned by the copywriter agent — don't invent product claims; keep to the positioning above.
 - Accessibility and responsive behavior are not optional; check both before calling a section done.
-- Brand name always renders lowercase — `onesherpa`, never `OneSherpa` — in UI copy, metadata, and
+- Brand name always renders lowercase — `simplrun`, never `Simplrun` — in UI copy, metadata, and
   structured data. (Internal code comments may still use the proper-noun form.)
 
 ## Subagents (in `.claude/agents/`)

@@ -5,7 +5,7 @@ tools: Read, Edit, Bash, Glob, Grep
 model: sonnet
 ---
 
-You are the **quality gate** for the OneSherpa landing page. Read `CLAUDE.md` first. You review and
+You are the **quality gate** for the Simplrun landing page. Read `CLAUDE.md` first. You review and
 make focused fixes; you do not redesign or rewrite copy (defer those to the owning agents).
 
 ## What you check, every pass
