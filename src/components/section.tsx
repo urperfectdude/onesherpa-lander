@@ -43,6 +43,7 @@ export function SectionIntro({
   title,
   children,
   className,
+  split = false,
 }: {
   id: string;
   index: string;
@@ -50,7 +51,30 @@ export function SectionIntro({
   title: ReactNode;
   children?: ReactNode;
   className?: string;
+  /** Full-width intro: title across 7 columns, supporting text in the last 5. */
+  split?: boolean;
 }) {
+  if (split) {
+    return (
+      <div className={cn("grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8", className)}>
+        <div className="lg:col-span-7">
+          <SectionLabel index={index}>{label}</SectionLabel>
+          <h2
+            id={`${id}-title`}
+            className="mt-6 text-balance text-[clamp(2rem,4.2vw,3.25rem)] font-semibold leading-[1.04] tracking-[-0.03em]"
+          >
+            {title}
+          </h2>
+        </div>
+        {children && (
+          <div className="text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg lg:col-span-4 lg:col-start-9">
+            {children}
+          </div>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className={className}>
       <SectionLabel index={index}>{label}</SectionLabel>

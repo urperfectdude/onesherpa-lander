@@ -55,7 +55,6 @@ function MismatchMock() {
           </div>
         </div>
       </div>
-      <figcaption className="mt-3 text-xs text-muted-foreground">Illustrative example.</figcaption>
     </figure>
   );
 }

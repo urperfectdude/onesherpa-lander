@@ -17,7 +17,7 @@ export function Problem() {
         index="01"
         label="The problem"
         title="A real ERP shouldn't need a project team and a training manual."
-        className="max-w-3xl"
+        split
       >
         Growing businesses need proper accounting, inventory and order management. But the usual route to an ERP is slow and costly,
         and adoption often fails.

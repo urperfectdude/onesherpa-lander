@@ -32,7 +32,7 @@ const ROLES = [
 export function TeamExamples() {
   return (
     <Section id="team" tone="subtle">
-      <SectionIntro id="team" index="04" label="What your team can do" title="Everyone just asks." className="max-w-3xl">
+      <SectionIntro id="team" index="04" label="What your team can do" title="Everyone just asks." split>
         Whatever their role, people ask in their own words. No menus, no report builder.
       </SectionIntro>
 

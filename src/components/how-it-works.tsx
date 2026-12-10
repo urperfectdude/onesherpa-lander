@@ -29,7 +29,7 @@ const PHASES = [
 export function HowItWorks() {
   return (
     <Section id="how-it-works">
-      <SectionIntro id="how-it-works" index="03" label="How it works" title="Set up once. Run every day." className="max-w-3xl">
+      <SectionIntro id="how-it-works" index="03" label="How it works" title="Set up once. Run every day." split>
         Two phases: we get ERPNext ready for your business, then your team runs it by asking.
       </SectionIntro>
 
