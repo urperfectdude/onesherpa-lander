@@ -44,14 +44,8 @@ jobs:
             main/package-lock.json
             dev/package-lock.json
 
-      # Temporary: no custom domain yet, so the site is served from
-      # urperfectdude.github.io/onesherpa-lander/. When simplrun.ai is connected,
-      # set these base paths back to "" and /dev (and re-add the domain in Pages settings).
       - name: Build main (production, served at /)
         working-directory: main
-        env:
-          NEXT_PUBLIC_BASE_PATH: /onesherpa-lander
-          NEXT_PUBLIC_SITE_URL: https://urperfectdude.github.io/onesherpa-lander
         run: |
           npm ci
           npm run build
@@ -59,8 +53,7 @@ jobs:
       - name: Build dev (preview, served at /dev/)
         working-directory: dev
         env:
-          NEXT_PUBLIC_BASE_PATH: /onesherpa-lander/dev
-          NEXT_PUBLIC_SITE_URL: https://urperfectdude.github.io/onesherpa-lander/dev
+          NEXT_PUBLIC_BASE_PATH: /dev
         run: |
           npm ci
           npm run build
