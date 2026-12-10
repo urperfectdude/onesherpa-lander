@@ -3,7 +3,7 @@
  * to a GTM-style `dataLayer` and also dispatched as a DOM event
  * ("simplrun:track") that any future tool can listen for.
  */
-type TrackEvent = "book_demo_click" | "demo_form_submit" | "sign_up_click";
+type TrackEvent = "book_demo_click" | "demo_form_submit";
 
 declare global {
   interface Window {

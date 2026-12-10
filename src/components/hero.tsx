@@ -1,66 +1,56 @@
-import { ArrowDown, Check } from "lucide-react";
-import { BookDemoButton } from "@/components/book-demo-button";
-import { HeroDemo } from "@/components/hero-demo";
+import { BookDemoLink, SecondaryLink } from "@/components/cta";
+import { HeroMock } from "@/components/hero-mock";
 
-const SUPPORTING = ["Standard onboarding at little or no cost", "Simple per-user monthly pricing"];
+const SUPPORTING = [
+  "Standard onboarding at little or no cost",
+  "Simple per-user monthly pricing",
+  "Built on open-source ERPNext",
+];
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      <div className="mx-auto max-w-6xl px-5 pb-24 pt-32 sm:px-6 sm:pt-40">
+    <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden">
+      <div aria-hidden className="swiss-columns pointer-events-none absolute inset-x-0 top-0 mx-auto hidden h-[560px] max-w-[1200px] lg:block" />
+      <div className="relative mx-auto max-w-[1200px] px-5 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="animate-fade-up neu-inset inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-muted-foreground">
-            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
-            Built on open-source ERPNext
+          <p className="animate-fade-up font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+            ERPNext, set up and run by AI
           </p>
-
           <h1
-            className="animate-fade-up mt-6 text-balance text-5xl font-semibold leading-[1.02] tracking-tight text-foreground sm:text-7xl"
-            style={{ animationDelay: "80ms" }}
+            id="hero-title"
+            className="animate-fade-up mt-6 text-[clamp(3rem,8vw,6.5rem)] font-semibold leading-[0.95] tracking-[-0.05em]"
+            style={{ animationDelay: "60ms" }}
           >
-            ERP, <span className="text-accent">simply run.</span>
+            ERP, simply run<span className="text-accent">.</span>
           </h1>
-
           <p
-            className="animate-fade-up mx-auto mt-6 max-w-xl text-pretty text-lg text-muted-foreground sm:text-xl"
-            style={{ animationDelay: "160ms" }}
+            className="animate-fade-up mx-auto mt-7 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground sm:text-xl"
+            style={{ animationDelay: "120ms" }}
           >
-            We set up ERPNext for your business. Your team runs it by simply asking, with no ERP
-            training needed.
+            We set up ERPNext for your business. Your team runs it by simply asking, with no ERP training needed.
           </p>
-
           <div
-            className="animate-fade-up mx-auto mt-10 flex max-w-xs flex-col items-stretch gap-4 sm:max-w-none sm:flex-row sm:items-center sm:justify-center"
-            style={{ animationDelay: "240ms" }}
+            className="animate-fade-up mt-9 flex flex-col justify-center gap-3 sm:flex-row"
+            style={{ animationDelay: "180ms" }}
           >
-            <BookDemoButton location="hero" className="w-full px-7 py-3.5 text-base sm:w-auto" />
-            <a
-              href="#how-it-works"
-              className="neu-sm neu-press group inline-flex w-full items-center justify-center gap-2 rounded-xl px-7 sm:w-auto py-3.5 text-base font-medium text-foreground hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-            >
-              See how it works
-              <ArrowDown
-                aria-hidden
-                className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5"
-              />
-            </a>
+            <BookDemoLink location="hero" />
+            <SecondaryLink href="#how-it-works">See how it works</SecondaryLink>
           </div>
-
           <ul
-            className="animate-fade-up mt-7 flex flex-col items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground sm:flex-row"
-            style={{ animationDelay: "320ms" }}
+            className="animate-fade-up mt-7 flex flex-col items-center justify-center gap-x-5 gap-y-1.5 text-[13px] text-muted-foreground sm:flex-row"
+            style={{ animationDelay: "240ms" }}
           >
             {SUPPORTING.map((s) => (
               <li key={s} className="flex items-center gap-2">
-                <Check className="h-4 w-4 text-accent" aria-hidden strokeWidth={2.5} />
+                <span aria-hidden className="h-1 w-1 bg-accent" />
                 {s}
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="animate-fade-up mt-16 sm:mt-20" style={{ animationDelay: "420ms" }}>
-          <HeroDemo />
+        <div className="animate-fade-up mt-14 sm:mt-20" style={{ animationDelay: "320ms" }}>
+          <HeroMock />
         </div>
       </div>
     </section>

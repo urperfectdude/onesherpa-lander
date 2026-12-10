@@ -1,18 +1,16 @@
-import type { ComponentType } from "react";
-import { BookDemoButton } from "@/components/book-demo-button";
-import { OnboardingArt, SubscriptionArt } from "@/components/illustrations";
+import { BookDemoLink } from "@/components/cta";
 import { Reveal } from "@/components/reveal";
-import { SectionHeader } from "@/components/section-header";
+import { Section, SectionIntro } from "@/components/section";
 
-const BLOCKS: { Art: ComponentType; title: string; lead: string; body: string }[] = [
+const BLOCKS = [
   {
-    Art: OnboardingArt,
+    n: "A",
     title: "Onboarding",
     lead: "Standard setup at little or no cost.",
     body: "Includes standard configuration and migration of your core master data and opening balances. Complex integrations or bespoke development are scoped and quoted separately.",
   },
   {
-    Art: SubscriptionArt,
+    n: "B",
     title: "Subscription",
     lead: "A simple per-user monthly fee.",
     body: "Covers everyday use of simplrun.ai for transactions and reporting, plus ongoing support.",
@@ -21,29 +19,23 @@ const BLOCKS: { Art: ComponentType; title: string; lead: string; body: string }[
 
 export function Pricing() {
   return (
-    <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-24">
-      <div className="mx-auto max-w-4xl px-6 py-20 sm:py-28">
-        <SectionHeader id="pricing-title" eyebrow="Pricing" title="Simple, predictable pricing." />
+    <Section id="pricing" tone="subtle">
+      <SectionIntro id="pricing" index="08" label="Pricing" title="Simple, predictable pricing." className="max-w-3xl" />
 
-        <div className="mt-14 grid gap-8 sm:grid-cols-2">
-          {BLOCKS.map((b, i) => (
-            <Reveal key={b.title} delay={i * 0.06} className="neu neu-hover flex flex-col rounded-3xl p-6 sm:p-8">
-              <div className="neu-inset rounded-2xl px-8 py-5">
-                <b.Art />
-              </div>
-              <h3 className="mt-7 text-xl font-semibold text-foreground">{b.title}</h3>
-              <p className="mt-1 font-medium text-accent">{b.lead}</p>
-              <p className="mt-3 text-sm text-muted-foreground">{b.body}</p>
-            </Reveal>
-          ))}
-        </div>
-
-        <div className="mt-12 text-center">
-          <BookDemoButton location="pricing" className="px-7 py-3.5 text-base">
-            Book a demo to get pricing for your team
-          </BookDemoButton>
-        </div>
+      <div className="mt-16 grid gap-4 md:grid-cols-2">
+        {BLOCKS.map((b, i) => (
+          <Reveal key={b.title} delay={i * 0.06} className="flex flex-col rounded-lg border border-border bg-card p-6 sm:p-8">
+            <p className="font-mono text-xs text-accent">{b.n}</p>
+            <h3 className="mt-8 text-2xl font-semibold tracking-tight">{b.title}</h3>
+            <p className="mt-2 text-lg text-foreground">{b.lead}</p>
+            <p className="mt-6 border-t border-border pt-6 text-sm leading-relaxed text-muted-foreground">{b.body}</p>
+          </Reveal>
+        ))}
       </div>
-    </section>
+
+      <div className="mt-10">
+        <BookDemoLink location="pricing">Book a demo to get pricing for your team</BookDemoLink>
+      </div>
+    </Section>
   );
 }

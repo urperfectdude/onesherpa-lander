@@ -1,73 +1,45 @@
-import { BadgeIndianRupee, Sprout, FolderLock } from "lucide-react";
-import { IconTile } from "@/components/icon-tile";
-import { ModulesArt } from "@/components/illustrations";
 import { Reveal } from "@/components/reveal";
-import { SectionHeader } from "@/components/section-header";
+import { Section, SectionIntro } from "@/components/section";
 
-const MODULES = [
-  "Accounting",
-  "Sales",
-  "Purchasing",
-  "Inventory",
-  "Manufacturing",
-  "CRM",
-  "Projects",
-  "HR & Payroll",
-  "Assets",
-];
+const MODULES = ["Accounting", "Sales", "Purchasing", "Inventory", "Manufacturing", "CRM", "Projects", "HR & Payroll", "Assets"];
 
 const BENEFITS = [
-  { icon: BadgeIndianRupee, title: "No ERP licence fees", body: "ERPNext is open source." },
-  { icon: Sprout, title: "Room to grow", body: "Broad functionality as your operations get more complex." },
-  { icon: FolderLock, title: "Your data in a standard ERP", body: "Proper, structured business records, not locked inside a chatbot." },
+  { title: "No ERP licence fees", body: "ERPNext is open source." },
+  { title: "Room to grow", body: "Broad functionality as your operations get more complex." },
+  { title: "Your data in a standard ERP", body: "Proper, structured business records, not locked inside a chatbot." },
 ];
 
 export function WhyErpnext() {
   return (
-    <section id="why-erpnext" aria-labelledby="erpnext-title" className="scroll-mt-24">
-      <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.3fr_1fr]">
-          <div>
-            <SectionHeader
-              id="erpnext-title"
-              eyebrow="Why ERPNext"
-              title="Built on ERPNext, a complete, open-source ERP."
-              className="lg:mx-0 lg:text-left"
-            >
-              We didn&apos;t build another proprietary system to lock you into. simplrun.ai runs on
-              ERPNext, an established open-source ERP used by businesses worldwide. It covers what a
-              growing business needs and grows with you.
-            </SectionHeader>
-
-            <Reveal delay={0.05}>
-              <ul aria-label="ERPNext modules" className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-                {MODULES.map((m) => (
-                  <li
-                    key={m}
-                    className="neu-sm cursor-default rounded-full px-4 py-1.5 text-sm text-foreground transition-[color,transform] duration-200 hover:-translate-y-0.5 hover:text-accent"
-                  >
-                    {m}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
-
-          <Reveal delay={0.1} className="neu-inset mx-auto w-full max-w-xs rounded-3xl p-8">
-            <ModulesArt />
-          </Reveal>
+    <Section id="why-erpnext">
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-5">
+          <SectionIntro id="why-erpnext" index="07" label="Why ERPNext" title="Built on ERPNext, a complete, open-source ERP.">
+            We didn&apos;t build another proprietary system to lock you into. simplrun.ai runs on ERPNext, an established open-source ERP
+            used by businesses worldwide. It covers what a growing business needs and grows with you.
+          </SectionIntro>
         </div>
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-3">
-          {BENEFITS.map((b, i) => (
-            <Reveal key={b.title} delay={0.1 + i * 0.05} className="neu neu-hover group rounded-2xl p-6">
-              <IconTile icon={b.icon} />
-              <h3 className="mt-5 font-semibold text-foreground">{b.title}</h3>
-              <p className="mt-1.5 text-sm text-muted-foreground">{b.body}</p>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal className="lg:col-span-6 lg:col-start-7 lg:pt-12">
+          <ul aria-label="ERPNext modules" className="grid grid-cols-2 border-l border-t border-border sm:grid-cols-3">
+            {MODULES.map((m, i) => (
+              <li key={m} className="flex flex-col justify-between gap-6 border-b border-r border-border p-4 sm:aspect-[4/3]">
+                <span className="font-mono text-[11px] text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-sm font-medium sm:text-base">{m}</span>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
-    </section>
+
+      <ul className="mt-16 grid gap-x-8 border-t border-foreground sm:grid-cols-3">
+        {BENEFITS.map((b) => (
+          <li key={b.title} className="border-b border-border py-6 sm:border-b-0">
+            <h3 className="text-lg font-semibold tracking-tight">{b.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{b.body}</p>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }

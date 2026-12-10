@@ -1,83 +1,138 @@
-# Simplrun — Landing Page
+# simplrun.ai — Landing Page
 
-> Marketing site for **Simplrun**: an AI-assisted admin & configuration console for **ERPNext**.
+> Marketing site for **simplrun.ai**: ERPNext, set up for your business and run by simply asking.
+> Source of truth: the founder's (Rajesh) **Landing Page Design Brief v1.0, 10 Dec 2026**. When this
+> file and the brief disagree, the brief wins; update this file.
 
-## What the product is (one paragraph)
+## What the product is
 
-Simplrun is a friendly control panel that sits on top of ERPNext (the open-source ERP).
-Instead of digging through dense, developer-heavy ERP menus, users **configure and manage their
-ERP by talking to it**. The home screen greets them with *"Hi {name}, what do you want to make?"*
-and a prompt box — describe what you want, and Simplrun spins up and configures ERP projects for you.
+simplrun.ai sets up **ERPNext** (the open-source ERP) for a business, then lets the team run daily
+work on it by describing what they need in plain language.
 
-The two pillars to anchor the page on:
+1. **Getting set up.** AI agents configure ERPNext, bring in existing data, and build the
+   adjustments the business needs. Standard onboarding costs little or nothing.
+2. **Running every day.** Staff create transactions and get reports by asking. simplrun.ai does the
+   work in ERPNext, shows it for review, and records it properly.
 
-1. **AI-native configuration** — describe it in plain language, the tool builds/configures it.
-2. **A unified admin cockpit** — projects, data models (DocTypes), imports, and publishing all in
-   one consistent dashboard instead of scattered ERP admin screens.
+Pricing: a simple **per-user monthly subscription** that covers the platform and ongoing support.
 
-**One-line positioning:** *"ERPNext, without the complexity."*
+**Headline:** *ERP, simply run.* · **Core message:** ERP without the ERP learning curve.
+
+What a visitor should walk away believing: *"I can get a real ERP running without hiring
+consultants or training my team on complicated software. My people can just ask."*
 
 ## Who it's for
 
-- **Business owners** standing up ERPNext who don't want to wrestle with raw configuration.
-- **Business consultants** (advisors, not ERP specialists) who need to configure client systems fast.
-- **ERP implementation companies** — i.e. **Frappe Partners** — who do this at scale.
+- **Primary:** founders, owners and business heads of **SMEs and startups**, any industry, that
+  need accounting, inventory, sales, purchasing and reporting. Typically outgrowing spreadsheets,
+  put off by implementation cost, or burned by poor ERP adoption.
+- **Secondary:** finance, operations and admin heads evaluating it for their teams.
+- Don't narrow to one industry. Examples may span trading, distribution, manufacturing, services, D2C.
 
-> Note: the audience is *people who use/configure ERPNext*, not people who want to learn ERPNext's
-> internals. Speak to outcomes, not ERP jargon.
+Write for a business owner, not an IT person. (This is **not** a page for ERP implementers or
+Frappe Partners.)
 
-## The product flow to tell on the page
+## Message pillars
 
-**Implement → Customize → Run.** This is the founder's framing — use it as the spine of the page.
+1. **Set up without the usual cost and effort:** configuration, data migration, customization.
+2. **Use it by asking:** chat-to-transaction; near-zero screen learning.
+3. **A real ERP underneath, with you in control:** everything lands in ERPNext; people review and
+   approve before anything is posted.
 
-Surfaces worth showcasing (screens): Home/prompt ("what do you want to make?"), Chat (the
-conversational workspace — the centerpiece), Projects, DocTypes & Objects, Import/Published/Settings.
+## Page structure (current, top to bottom)
 
-## Design principles (founder's explicit expectations)
+Nav → Hero (chat-to-invoice mock) → 01 Problem → 02 What it is (Your team → simplrun.ai → ERPNext)
+→ 03 How it works (**Get set up → Run every day**, two phases) → 04 What your team can do (4 role
+cards) → 05 Chat-first, not chat-only → 06 You stay in control → 07 Why ERPNext → 08 Pricing (no
+numbers) → 09 FAQ → 10 Book-a-demo form → Footer.
 
-1. **Simplicity** — every section earns its place; cut anything that doesn't.
-2. **Minimalist** — lots of whitespace, restrained palette, few accent colors, no visual noise.
-3. **Light-mode, blue-accent** SaaS dashboard aesthetic (founder decided dark UI isn't needed
-   for the marketing site; tokens are still centralized so a dark theme could be re-added later).
-4. **Token-driven & consistent** — match the product's "developer-tool meets SaaS" language:
-   neutral surfaces, rounded corners, layered surface/border treatment (shadcn + Tailwind).
-5. **Mention ERPNext explicitly** and reference Frappe Partners where the audience is implementers.
+**Primary conversion is "Book a demo".** Every Book-a-demo button scrolls to the on-page form
+(`#book-demo`). There is no Sign up path.
 
-**Inspiration:** https://gojiberry.ai/ — clean, minimal, generous spacing, a single strong hero
-prompt, restrained motion. Match that energy. Do **not** clone it; adapt to Simplrun's story.
+## Copy guardrails (hard rules)
 
-## Tech stack (default — swappable, confirm before large changes)
+| Say | Never say |
+|---|---|
+| "No ERP training needed for everyday tasks" / "near-zero learning curve" | "Zero learning curve" |
+| "Standard onboarding at little or no cost" | "Completely free implementation" |
+| "Chat-first: ask in plain language, review in clear forms and tables" | "Chat-only" / "No screens ever" |
+| "You review and approve before anything is posted" | "Autopilot", "fully autonomous" |
+| "Runs on ERPNext, an established open-source ERP" | "Our own ERP" |
 
-- **Next.js** (App Router) + **TypeScript**
-- **Tailwind CSS** + **shadcn/ui** (matches the product's component system)
-- **Framer Motion** for restrained, tasteful motion
-- **lucide-react** for icons
-- Deploy target: **Vercel**
+- Avoid *magic*, *revolutionary*, *100%*. "AI agents" may be used lightly.
+- Keep out of main copy: **DocTypes, Frappe, MCP, LLM, agent orchestration**, architecture talk.
+  (Frappe appears only in the footer disclaimer.)
+- Copy in the brief is a starting draft: improve wording, but don't change meaning, add claims, or
+  add numbers.
 
-When the repo is scaffolded, keep this section in sync with reality.
+## Must NOT appear on the page
+
+Customer/partner logos or "trusted by" strips · testimonials, ratings, case studies · statistics or
+performance claims · user counts · price figures, tiers, discounts · certification badges ·
+ERPNext/Frappe logos (text mention only) · technical internals · business-model internals ·
+lorem ipsum or placeholders.
+
+## Product mocks
+
+- Pattern: user request → short assistant reply → structured result (preview card, table, chart)
+  → clear actions (Review / Approve / Edit).
+- **Fictional, generic sample data only**, Indian-market flavour: ₹ with Indian digit grouping
+  (₹1,36,644), names like Sharma Distributors, Mehta Steel, item codes like FG-220.
+- Caption mocks "Illustrative example."
+
+## Design direction
+
+Swiss / International Typographic Style with a restrained tech edge: calm, clear, trustworthy.
+
+1. **Light canvas, one decisive blue accent** for action and focus; small tint pairs
+   (`--tint-*`) only inside product mocks.
+2. **Grid and hairlines:** 12-column grid, `max-w-[1200px]`, hairline rules (`border-border`,
+   `border-foreground` for section rules), generous whitespace.
+3. **Typography:** Geist sans; large tight headlines vs. quiet body; mono uppercase index labels
+   (`01 — The problem`).
+4. **Motion:** short fades/reveals only; always honour `prefers-reduced-motion`.
+5. **Avoid:** robots, brains, glowing orbs, purple AI gradients, stock photos, dense icon grids,
+   fake dashboards with meaningless charts.
+6. **Mobile-first:** many visitors arrive from WhatsApp or LinkedIn on a phone; test at 375px.
+
+## Tech stack
+
+- **Next.js 16** (App Router, static export for GitHub Pages: `output: "export"`) + **TypeScript**
+- **Tailwind CSS v4**: tokens as CSS variables in `src/app/globals.css`, mapped via `@theme inline`
+- **Framer Motion** for reveals/accordion, **lucide-react** for line icons
+- Hosted on **GitHub Pages** at simplrun.ai (`dev` branch previews at `/dev/`)
 
 ## Conventions
 
-- Design tokens live in the Tailwind theme + CSS variables (light/dark). **Never hardcode hex
-  colors in components** — reference tokens so the palette stays consistent and themeable.
-- Components are small, composable, server-first; add `"use client"` only where interaction needs it.
-- Copy is owned by the copywriter agent — don't invent product claims; keep to the positioning above.
-- Accessibility and responsive behavior are not optional; check both before calling a section done.
-- Brand name always renders lowercase — `simplrun`, never `Simplrun` — in UI copy, metadata, and
-  structured data. (Internal code comments may still use the proper-noun form.)
+- **Never hardcode hex colours in components.** All colour lives in `globals.css` tokens.
+- Shared primitives: `Section` / `SectionIntro` / `SectionLabel` (`src/components/section.tsx`),
+  `BookDemoLink` / `SecondaryLink` (`src/components/cta.tsx`), `Reveal` for scroll fades.
+- Components are server-first; add `"use client"` only where interaction needs it.
+- Analytics: `track()` in `src/lib/track.ts` (`book_demo_click`, `demo_form_submit`); tool TBD.
+- Brand renders lowercase: `simplrun.ai` in copy and metadata, never `Simplrun`.
+- Accessibility and responsive behaviour are not optional: semantics, contrast, focus states,
+  keyboard-operable accordion and form, alt text / `aria-label` on mocks.
+
+## Open items (Rajesh to confirm)
+
+1. Logo, colours, brand guidelines.
+2. Contact email, and where demo-form submissions go (`NEXT_PUBLIC_DEMO_FORM_ENDPOINT`; falls back
+   to Calendly today).
+3. Final wording for data ownership (FAQ) and the ERPNext/Frappe footer disclaimer.
+4. Whether hosting is included in the subscription.
+5. Exact scope wording for standard onboarding.
+6. That review-and-approve and role-based access match the product at launch.
+7. Privacy Policy and Terms pages (footer links to add once they exist).
 
 ## Subagents (in `.claude/agents/`)
 
-Delegate to these for focused work. Spawn them when the user asks, or when a task clearly maps to one.
-
-- **design-system-architect** — design tokens, theme, dark/light, shadcn setup, visual language.
-- **landing-copywriter** — headlines, section copy, positioning, CTAs. Owns the words.
-- **section-builder** — implements landing-page sections as React/Next + Tailwind + shadcn components.
-- **ui-polish-reviewer** — responsive, accessibility, motion, and visual-consistency QA pass.
-- **erp-domain-advisor** — keeps ERPNext / Frappe / Frappe Partners / DocType references accurate.
+- **design-system-architect**: tokens, theme, visual language.
+- **landing-copywriter**: headlines, section copy, CTAs. Owns the words, within the guardrails above.
+- **section-builder**: implements sections as Next + Tailwind components.
+- **ui-polish-reviewer**: responsive, accessibility, motion and consistency QA.
+- **erp-domain-advisor**: keeps ERPNext references accurate and jargon-free for SME owners.
 
 ## Definition of done for a section
 
-Minimal copy that fits the positioning · responsive (mobile→desktop) · works in light **and** dark ·
-tokens not hardcoded · accessible (semantics, contrast, focus, reduced-motion) · matches the
-gojiberry-level of restraint.
+Copy within the guardrails · nothing from the must-not list · responsive (375px → desktop) · tokens,
+not hex · accessible (semantics, contrast, focus, reduced motion) · Swiss-level restraint.

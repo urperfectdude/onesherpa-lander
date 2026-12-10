@@ -1,26 +1,37 @@
-import "./swiss.css";
 import { StructuredData } from "@/components/structured-data";
-import { SwissNav } from "@/components/swiss/nav";
-import { SwissHero } from "@/components/swiss/hero";
-import { Workspace } from "@/components/swiss/workspace";
-import { Cockpit } from "@/components/swiss/cockpit";
-import { Comparison } from "@/components/swiss/comparison";
-import { Close } from "@/components/swiss/close";
-import { SwissFooter } from "@/components/swiss/footer";
+import { Nav } from "@/components/nav";
+import { Hero } from "@/components/hero";
+import { Problem } from "@/components/problem";
+import { WhatItIs } from "@/components/what-it-is";
+import { HowItWorks } from "@/components/how-it-works";
+import { TeamExamples } from "@/components/team-examples";
+import { ChatFirst } from "@/components/chat-first";
+import { Control } from "@/components/control";
+import { WhyErpnext } from "@/components/why-erpnext";
+import { Pricing } from "@/components/pricing";
+import { FAQ } from "@/components/faq";
+import { DemoForm } from "@/components/demo-form";
+import { Footer } from "@/components/footer";
 
 export default function Home() {
   return (
-    <div className="swiss flex min-h-full flex-1 flex-col">
+    <>
       <StructuredData />
-      <SwissNav />
+      <Nav />
       <main className="flex-1">
-        <SwissHero />
-        <Workspace />
-        <Cockpit />
-        <Comparison />
-        <Close />
+        <Hero />
+        <Problem />
+        <WhatItIs />
+        <HowItWorks />
+        <TeamExamples />
+        <ChatFirst />
+        <Control />
+        <WhyErpnext />
+        <Pricing />
+        <FAQ />
+        <DemoForm />
       </main>
-      <SwissFooter />
-    </div>
+      <Footer />
+    </>
   );
 }

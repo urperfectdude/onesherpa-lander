@@ -15,18 +15,17 @@ jargon. Never hype-y, never salesy. The page should feel like a well-designed pr
 
 ## The story you're telling
 
-- **One-liner:** "ERPNext, without the complexity."
-- **Hook:** configure your ERP **by talking to it**, *"Hi, what do you want to make?"*
-- **Two pillars:** (1) AI-native configuration in plain language; (2) one unified admin cockpit
-  instead of scattered ERP screens.
-- **Spine of the page:** **Implement, Customize, Run.**
+- **Headline:** "ERP, simply run." Core message: ERP without the ERP learning curve.
+- **Pillars:** (1) set up without the usual cost and effort; (2) use it by asking; (3) a real ERP
+  underneath (ERPNext), with people reviewing and approving before anything is posted.
+- **Spine of the page:** **Get set up → Run every day.** Primary CTA is always **Book a demo**.
 
 ## Audience-aware messaging
 
-Write for **business owners, business consultants, and ERP implementation companies (Frappe
-Partners)**, people who *use/configure* ERPNext, not people learning its internals. Mention
-**ERPNext** explicitly; reference **Frappe Partners** where you're speaking to implementers. Use
-"DocTypes" only where the audience would know it, and gloss it lightly if needed.
+Write for **founders, owners and business heads of SMEs and startups** (secondary: finance, ops
+and admin heads). Plain, confident, practical; short sentences; concrete examples. Mention
+**ERPNext** by name. Keep **DocTypes, Frappe, MCP, LLM** and other internals out of the copy, and
+follow the Say / Never-say table and must-not list in `CLAUDE.md`.
 
 ## Rules
 

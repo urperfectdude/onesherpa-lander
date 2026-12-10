@@ -2,11 +2,11 @@
 
 import { useId, useState } from "react";
 import { Plus } from "lucide-react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Section, SectionIntro } from "@/components/section";
 import { cn } from "@/lib/cn";
-import { SectionHeader } from "@/components/section-header";
 
-export const FAQS = [
+const FAQS = [
   {
     q: "Do my staff need ERP training?",
     a: "Not for everyday work. They describe what they need in plain language. Some business knowledge still helps, like knowing which supplier and which order, and simplrun.ai asks for anything that's missing.",
@@ -19,26 +19,18 @@ export const FAQS = [
     q: "What if the AI makes a mistake?",
     a: "Transactions are prepared for review and approval before they're posted, and people can only act within their ERPNext role permissions.",
   },
-  {
-    q: "Can we still use the normal ERPNext screens?",
-    a: "Yes. simplrun.ai is chat-first, not chat-only.",
-  },
+  { q: "Can we still use the normal ERPNext screens?", a: "Yes. simplrun.ai is chat-first, not chat-only." },
   {
     q: "What does onboarding include?",
     a: "Standard configuration and migration of your core master data and opening balances. Complex integrations or bespoke development are quoted separately.",
   },
-  {
-    q: "How is pricing structured?",
-    a: "A per-user monthly subscription that includes support. Book a demo for pricing for your team size.",
-  },
+  { q: "How is pricing structured?", a: "A per-user monthly subscription that includes support. Book a demo for pricing for your team size." },
   {
     q: "What kind of businesses is simplrun.ai for?",
     a: "SMEs and startups that need to manage accounting, inventory, sales, purchasing and reporting in one place.",
   },
-  {
-    q: "Who owns our data?",
-    a: "You do. Your records live in ERPNext as standard, structured business data.",
-  },
+  // TODO(Rajesh): confirm final data-ownership wording (brief §11.3).
+  { q: "Who owns our data?", a: "You do. Your records live in ERPNext as standard, structured business data." },
 ];
 
 export function FAQ() {
@@ -47,23 +39,17 @@ export function FAQ() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-24">
-      <div className="mx-auto max-w-3xl px-6 py-20 sm:py-28">
-        <SectionHeader id="faq-title" eyebrow="FAQ" title="Questions, answered." />
+    <Section id="faq">
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+        <SectionIntro id="faq" index="09" label="FAQ" title="Questions, answered." className="lg:col-span-4" />
 
-        <div className="mt-14 space-y-4">
+        <div className="border-t border-foreground lg:col-span-8">
           {FAQS.map((item, i) => {
             const isOpen = open === i;
             const panelId = `${baseId}-panel-${i}`;
             const buttonId = `${baseId}-button-${i}`;
             return (
-              <div
-                key={item.q}
-                className={cn(
-                  "rounded-2xl transition-shadow duration-300",
-                  isOpen ? "neu-inset" : "neu-sm hover:shadow-[6px_6px_14px_var(--neu-dark),-6px_-6px_14px_var(--neu-light)]"
-                )}
-              >
+              <div key={item.q} className="border-b border-border">
                 <h3>
                   <button
                     id={buttonId}
@@ -71,20 +57,16 @@ export function FAQ() {
                     onClick={() => setOpen(isOpen ? null : i)}
                     aria-expanded={isOpen}
                     aria-controls={panelId}
-                    className="group flex w-full items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="group flex w-full items-center gap-5 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                   >
-                    <span className={cn("text-base font-medium transition-colors", isOpen ? "text-accent" : "text-foreground")}>
+                    <span className="w-6 shrink-0 font-mono text-xs text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                    <span className={cn("flex-1 text-base font-medium transition-colors sm:text-lg", isOpen ? "text-accent" : "group-hover:text-accent")}>
                       {item.q}
                     </span>
-                    <span
+                    <Plus
                       aria-hidden
-                      className={cn(
-                        "flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-accent transition-all duration-300",
-                        isOpen ? "neu-sm rotate-45" : "neu-inset group-hover:rotate-90"
-                      )}
-                    >
-                      <Plus className="h-4 w-4" />
-                    </span>
+                      className={cn("h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-300", isOpen && "rotate-45 text-accent")}
+                    />
                   </button>
                 </h3>
                 <AnimatePresence initial={false}>
@@ -96,10 +78,10 @@ export function FAQ() {
                       initial={reduce ? false : { height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={reduce ? undefined : { height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="px-5 pb-5 text-sm text-muted-foreground">{item.a}</p>
+                      <p className="max-w-2xl pb-6 pl-11 text-sm leading-relaxed text-muted-foreground sm:text-base">{item.a}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -108,6 +90,6 @@ export function FAQ() {
           })}
         </div>
       </div>
-    </section>
+    </Section>
   );
 }
