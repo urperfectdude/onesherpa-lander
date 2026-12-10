@@ -42,7 +42,7 @@ export function Nav() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <BookDemoLink location="nav" size="sm" />
+            <BookDemoLink location="nav" size="sm" className="hidden whitespace-nowrap sm:inline-flex" />
             <button
               type="button"
               onClick={() => setOpen((o) => !o)}
