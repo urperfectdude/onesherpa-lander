@@ -1,32 +1,37 @@
 @import "tailwindcss";
 
 /*
-  Simplrun: light-first, blue-accent palette.
-  Clean white surfaces, soft blue-tinted neutrals, generous whitespace.
-  Inspired by the restraint of gojiberry.ai (not a clone).
+  Simplrun: soft neumorphic, blue-accent palette.
+  One cool-grey surface; depth comes from paired light/dark shadows rather
+  than borders. Text and the accent stay high-contrast so the soft surfaces
+  never cost legibility.
 */
 
 :root {
-  /* base surfaces */
-  --background: #ffffff;
-  --background-subtle: #f6f8fc; /* alternating section wash */
+  /* one shared surface: neumorphism needs elements and page on the same tone */
+  --background: #e7ecf3;
+  --background-subtle: #e7ecf3;
   --foreground: #0b1220;
-  --card: #ffffff;
+  --card: #e7ecf3;
   --card-foreground: #0b1220;
 
-  /* neutrals with a faint blue undertone */
-  --muted: #eef2f9;
-  --muted-foreground: #5a647a;
-  --border: #e5eaf2;
+  --muted: #dce2eb;
+  --muted-foreground: #4f5a6f;
+  --border: #d2d9e4;
 
   /* blue accent */
   --accent: #0350fd;
   --accent-hover: #0242d6;
   --accent-foreground: #ffffff;
-  --accent-soft: #e6eeff; /* tinted chip / icon backdrop */
+  --accent-soft: #dbe5fb;
   --ring: #0350fd;
 
-  --radius: 0.875rem;
+  /* neumorphic light + shade */
+  --neu-light: rgba(255, 255, 255, 0.9);
+  --neu-dark: rgba(150, 165, 190, 0.55);
+  --neu-accent-glow: rgba(3, 80, 253, 0.35);
+
+  --radius: 1rem;
 }
 
 @theme inline {
@@ -46,6 +51,78 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --radius-card: var(--radius);
+  --color-rule: var(--rule);
+  --color-tint-amber: var(--tint-amber);
+  --color-tint-amber-soft: var(--tint-amber-soft);
+  --color-tint-green: var(--tint-green);
+  --color-tint-green-soft: var(--tint-green-soft);
+  --color-tint-rose: var(--tint-rose);
+  --color-tint-rose-soft: var(--tint-rose-soft);
+  --color-tint-violet: var(--tint-violet);
+  --color-tint-violet-soft: var(--tint-violet-soft);
+}
+
+/* ---------- neumorphic surfaces ---------- */
+@layer components {
+  .neu {
+    background: var(--card);
+    box-shadow:
+      9px 9px 22px var(--neu-dark),
+      -9px -9px 22px var(--neu-light);
+  }
+  .neu-sm {
+    background: var(--card);
+    box-shadow:
+      4px 4px 10px var(--neu-dark),
+      -4px -4px 10px var(--neu-light);
+  }
+  .neu-inset {
+    background: var(--card);
+    box-shadow:
+      inset 4px 4px 10px var(--neu-dark),
+      inset -4px -4px 10px var(--neu-light);
+  }
+  .neu-accent {
+    box-shadow:
+      5px 5px 14px var(--neu-accent-glow),
+      -4px -4px 10px var(--neu-light),
+      inset 1px 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  /* lift on hover: the element rises and its shadow lengthens */
+  .neu-hover {
+    transition:
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .neu-hover:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      14px 14px 30px var(--neu-dark),
+      -12px -12px 28px var(--neu-light);
+  }
+
+  /* press-in on click: raised buttons sink into the surface */
+  .neu-press {
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+  }
+  .neu-press:hover {
+    transform: translateY(-1px);
+  }
+  .neu-press:active {
+    transform: translateY(1px) scale(0.985);
+    box-shadow:
+      inset 3px 3px 8px var(--neu-dark),
+      inset -3px -3px 8px var(--neu-light);
+  }
+  .neu-accent.neu-press:active {
+    box-shadow:
+      inset 3px 3px 8px rgba(0, 20, 80, 0.35),
+      inset -2px -2px 6px rgba(255, 255, 255, 0.2);
+  }
 }
 
 @layer base {
@@ -78,6 +155,7 @@ body {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 
@@ -167,6 +245,31 @@ body {
   animation: float-y 6s ease-in-out infinite;
 }
 
+/* CSS-only entrance for above-the-fold content: visible without JavaScript */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* marching dashes for flow lines in diagrams */
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.animate-dash {
+  animation: dash-flow 1.2s linear infinite;
+}
+
 /* thinking-dot pulse for the workspace mock's "AI is responding" beat */
 @keyframes pulse-dot {
   0%,
@@ -196,3 +299,4 @@ body {
 .animate-marquee {
   animation: marquee 32s linear infinite;
 }
+

@@ -1,23 +1,23 @@
 /**
- * JSON-LD for the landing page. Describes Simplrun as a software product
+ * JSON-LD for the landing page. Describes simplrun.ai as a software product
  * built on top of ERPNext for search engines.
  */
 export function StructuredData() {
   const data = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "simplrun",
+    name: "simplrun.ai",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     description:
-      "simplrun is an AI-native admin and configuration console for ERPNext. Configure and run your ERP by describing what you want in plain language.",
+      "simplrun.ai sets up ERPNext for your business and lets your team run daily work by simply asking. Standard onboarding at little or no cost, simple per-user pricing.",
     offers: {
       "@type": "Offer",
       category: "SaaS",
     },
     publisher: {
       "@type": "Organization",
-      name: "simplrun",
+      name: "simplrun.ai",
     },
   };
 

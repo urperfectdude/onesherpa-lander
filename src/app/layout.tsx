@@ -16,28 +16,28 @@ const geistMono = Geist_Mono({
 // Swap to the real production domain when known.
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://simplrun.ai";
 
+const TITLE = "simplrun.ai — ERP, simply run | ERPNext set up and run by AI";
+const DESCRIPTION =
+  "simplrun.ai sets up ERPNext for your business and lets your team run daily work by simply asking. Standard onboarding at little or no cost, simple per-user pricing.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "simplrun: ERPNext without the complexity",
-    template: "%s · simplrun",
+    default: TITLE,
+    template: "%s · simplrun.ai",
   },
-  description:
-    "simplrun is an AI-native admin console for ERPNext. Configure and manage your ERP by talking to it. Implement, customize, and run, all from one clean dashboard.",
+  description: DESCRIPTION,
   keywords: [
     "ERPNext",
-    "ERPNext configuration",
-    "Frappe",
-    "Frappe Partner",
+    "ERPNext implementation",
+    "ERP for SMEs",
     "AI ERP",
-    "ERP admin console",
-    "ERP implementation",
-    "no-code ERP",
-    "simplrun",
+    "ERP for small business",
+    "simplrun.ai",
   ],
-  applicationName: "simplrun",
-  authors: [{ name: "simplrun" }],
-  creator: "simplrun",
+  applicationName: "simplrun.ai",
+  authors: [{ name: "simplrun.ai" }],
+  creator: "simplrun.ai",
   alternates: {
     canonical: "/",
   },
@@ -47,35 +47,18 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: siteUrl,
-    siteName: "simplrun",
-    title: "simplrun: ERPNext without the complexity",
-    description:
-      "Configure your ERPNext system by describing it in plain language. Implement, customize, and run, all from one clean, AI-native cockpit.",
-    images: [
-      {
-        url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: "simplrun, an AI-native admin console for ERPNext",
-      },
-    ],
+    siteName: "simplrun.ai",
+    title: TITLE,
+    description: DESCRIPTION,
   },
   twitter: {
-    card: "summary_large_image",
-    title: "simplrun: ERPNext without the complexity",
-    description:
-      "Configure your ERPNext system by describing it in plain language. Implement, customize, and run, all from one clean, AI-native cockpit.",
-    images: ["/og.png"],
+    card: "summary",
+    title: TITLE,
+    description: DESCRIPTION,
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
   },
   category: "technology",
 };
@@ -86,7 +69,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full`}>
+    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} h-full`}>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

@@ -1,50 +1,42 @@
 "use client";
 
-import Script from "next/script";
-import { useEffect } from "react";
 import type { ReactNode } from "react";
+import { CornerBrackets } from "@/components/corner-brackets";
+import { track } from "@/lib/track";
+import { cn } from "@/lib/cn";
 
-const CALENDLY_URL = "https://calendly.com/yecc-sales/30min";
+export const DEMO_ANCHOR = "#book-demo";
 
-declare global {
-  interface Window {
-    Calendly?: {
-      initPopupWidget: (options: { url: string }) => void;
-    };
-  }
-}
+const VARIANTS = {
+  primary:
+    "group relative bg-accent text-accent-foreground hover:bg-accent-hover neu-accent neu-press",
+  secondary: "neu-sm neu-press text-foreground hover:text-accent",
+} as const;
 
-/**
- * Opens the Calendly scheduler in Calendly's official popup overlay instead
- * of navigating away to a separate page.
- */
+/** Every "Book a demo" button scrolls to the demo form at the bottom of the page. */
 export function BookDemoButton({
   className,
-  children = "Book Demo",
+  children = "Book a demo",
+  location,
+  variant = "primary",
 }: {
   className?: string;
   children?: ReactNode;
+  location: string;
+  variant?: keyof typeof VARIANTS;
 }) {
-  useEffect(() => {
-    if (document.getElementById("calendly-widget-css")) return;
-    const link = document.createElement("link");
-    link.id = "calendly-widget-css";
-    link.rel = "stylesheet";
-    link.href = "https://assets.calendly.com/assets/external/widget.css";
-    document.head.appendChild(link);
-  }, []);
-
-  function openPopup(e: React.MouseEvent) {
-    e.preventDefault();
-    window.Calendly?.initPopupWidget({ url: CALENDLY_URL });
-  }
-
   return (
-    <>
-      <Script src="https://assets.calendly.com/assets/external/widget.js" strategy="lazyOnload" />
-      <a href={CALENDLY_URL} onClick={openPopup} className={className}>
-        {children}
-      </a>
-    </>
+    <a
+      href={DEMO_ANCHOR}
+      onClick={() => track("book_demo_click", { location })}
+      className={cn(
+        "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+        VARIANTS[variant],
+        className
+      )}
+    >
+      {variant === "primary" && <CornerBrackets />}
+      {children}
+    </a>
   );
 }

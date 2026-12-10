@@ -1,76 +1,108 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Plus } from "lucide-react";
-import { Reveal } from "@/components/reveal";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { cn } from "@/lib/cn";
+import { SectionHeader } from "@/components/section-header";
 
-const FAQS = [
+export const FAQS = [
   {
-    q: "Do I need to know ERPNext to use simplrun?",
-    a: "No. You describe what your business needs in plain language and simplrun configures ERPNext for you. You stay focused on outcomes, not ERP internals.",
+    q: "Do my staff need ERP training?",
+    a: "Not for everyday work. They describe what they need in plain language. Some business knowledge still helps, like knowing which supplier and which order, and simplrun.ai asks for anything that's missing.",
   },
   {
-    q: "Does it work with my existing ERPNext setup?",
-    a: "Yes. simplrun works on top of ERPNext. You can import existing data and configure new projects, DocTypes, and views alongside what you already run.",
+    q: "Is this just a chatbot on top of an ERP?",
+    a: "No. simplrun.ai also sets up ERPNext for your business, migrates your data, prepares real transactions for approval and answers questions from your live data. Support is included.",
   },
   {
-    q: "Who is simplrun built for?",
-    a: "Business owners standing up ERPNext, consultants configuring client systems, and ERP implementation companies, including Frappe Partners, doing this at scale.",
+    q: "What if the AI makes a mistake?",
+    a: "Transactions are prepared for review and approval before they're posted, and people can only act within their ERPNext role permissions.",
   },
   {
-    q: "Can I review changes before they go live?",
-    a: "Yes. Configurations move through a clear publishing step, so you can review what was built before it reaches your live system.",
+    q: "Can we still use the normal ERPNext screens?",
+    a: "Yes. simplrun.ai is chat-first, not chat-only.",
   },
   {
-    q: "How fast can I get started?",
-    a: "Drop in your company website and describe what you want to make. simplrun scopes a starter ERPNext setup you can refine from there.",
+    q: "What does onboarding include?",
+    a: "Standard configuration and migration of your core master data and opening balances. Complex integrations or bespoke development are quoted separately.",
+  },
+  {
+    q: "How is pricing structured?",
+    a: "A per-user monthly subscription that includes support. Book a demo for pricing for your team size.",
+  },
+  {
+    q: "What kind of businesses is simplrun.ai for?",
+    a: "SMEs and startups that need to manage accounting, inventory, sales, purchasing and reporting in one place.",
+  },
+  {
+    q: "Who owns our data?",
+    a: "You do. Your records live in ERPNext as standard, structured business data.",
   },
 ];
 
 export function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
+  const baseId = useId();
+  const reduce = useReducedMotion();
 
   return (
-    <section id="faq" className="scroll-mt-20">
+    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-24">
       <div className="mx-auto max-w-3xl px-6 py-20 sm:py-28">
-        <Reveal className="text-center">
-          <h2 className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            What teams ask before switching to simplrun.
-          </h2>
-        </Reveal>
+        <SectionHeader id="faq-title" eyebrow="FAQ" title="Questions, answered." />
 
-        <div className="mt-12 divide-y divide-border border-y border-border">
+        <div className="mt-14 space-y-4">
           {FAQS.map((item, i) => {
             const isOpen = open === i;
+            const panelId = `${baseId}-panel-${i}`;
+            const buttonId = `${baseId}-button-${i}`;
             return (
-              <div key={item.q}>
+              <div
+                key={item.q}
+                className={cn(
+                  "rounded-2xl transition-shadow duration-300",
+                  isOpen ? "neu-inset" : "neu-sm hover:shadow-[6px_6px_14px_var(--neu-dark),-6px_-6px_14px_var(--neu-light)]"
+                )}
+              >
                 <h3>
                   <button
+                    id={buttonId}
                     type="button"
                     onClick={() => setOpen(isOpen ? null : i)}
                     aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-4 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    aria-controls={panelId}
+                    className="group flex w-full items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <span className="text-base font-medium text-foreground">{item.q}</span>
-                    <Plus
+                    <span className={cn("text-base font-medium transition-colors", isOpen ? "text-accent" : "text-foreground")}>
+                      {item.q}
+                    </span>
+                    <span
                       aria-hidden
-                      className={
-                        "h-5 w-5 shrink-0 text-accent transition-transform duration-200 " +
-                        (isOpen ? "rotate-45" : "")
-                      }
-                    />
+                      className={cn(
+                        "flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-accent transition-all duration-300",
+                        isOpen ? "neu-sm rotate-45" : "neu-inset group-hover:rotate-90"
+                      )}
+                    >
+                      <Plus className="h-4 w-4" />
+                    </span>
                   </button>
                 </h3>
-                <div
-                  className={
-                    "grid overflow-hidden transition-all duration-200 " +
-                    (isOpen ? "grid-rows-[1fr] pb-5" : "grid-rows-[0fr]")
-                  }
-                >
-                  <div className="min-h-0">
-                    <p className="text-sm text-muted-foreground">{item.a}</p>
-                  </div>
-                </div>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={buttonId}
+                      initial={reduce ? false : { height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={reduce ? undefined : { height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <p className="px-5 pb-5 text-sm text-muted-foreground">{item.a}</p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}

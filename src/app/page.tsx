@@ -1,31 +1,26 @@
-import { Nav } from "@/components/nav";
-import { Hero } from "@/components/hero";
-import { Logos } from "@/components/logos";
-import { HowItWorks } from "@/components/how-it-works";
-import { Features } from "@/components/features";
-import { Comparison } from "@/components/comparison";
-import { Capabilities } from "@/components/capabilities";
-import { FAQ } from "@/components/faq";
-import { CTA } from "@/components/cta";
-import { Footer } from "@/components/footer";
+import "./swiss.css";
 import { StructuredData } from "@/components/structured-data";
+import { SwissNav } from "@/components/swiss/nav";
+import { SwissHero } from "@/components/swiss/hero";
+import { Workspace } from "@/components/swiss/workspace";
+import { Cockpit } from "@/components/swiss/cockpit";
+import { Comparison } from "@/components/swiss/comparison";
+import { Close } from "@/components/swiss/close";
+import { SwissFooter } from "@/components/swiss/footer";
 
 export default function Home() {
   return (
-    <>
+    <div className="swiss flex min-h-full flex-1 flex-col">
       <StructuredData />
-      <Nav />
+      <SwissNav />
       <main className="flex-1">
-        <Hero />
-        <Logos />
-        <Features />
-        <HowItWorks />
+        <SwissHero />
+        <Workspace />
+        <Cockpit />
         <Comparison />
-        <Capabilities />
-        <FAQ />
-        <CTA />
+        <Close />
       </main>
-      <Footer />
-    </>
+      <SwissFooter />
+    </div>
   );
 }
